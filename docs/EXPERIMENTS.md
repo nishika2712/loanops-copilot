@@ -1,0 +1,56 @@
+# Experiments
+
+Rule: tune on the dev set (data/eval/questions.jsonl, 53 answerable). Held-out set (data/eval/heldout.jsonl, 22 answerable) is run once per stage.
+
+## 1. Chunking (3-doc corpus, vector search)
+Hypothesis: smaller chunks reduce embedding dilution and improve retrieval.
+
+| Chunker | Hit@1 | Full@1 |
+|---|---|---|
+| Fixed 400/80 | 0.769 | 0.692 |
+| Paragraph | 0.808 | 0.731 |
+| One line per chunk | 0.654 | 0.615 |
+
+Result: REJECTED. One-line chunks lost context and scored worst. Differences between the other two are one question each (n=26), so no chunker was declared a winner.
+
+## 2. Chunking (10-doc corpus with near-duplicates)
+
+| Chunker | Hit@1 | Hit@5 |
+|---|---|---|
+| Fixed | 0.679 | 0.943 |
+| Paragraph | 0.660 | 0.962 |
+| Line | 0.604 | 0.906 |
+
+Result: still no clear winner. Hit@5 is high, Hit@1 is low, so the problem is ranking, not recall. Paragraph chunking kept as default.
+
+## 3. Retrieval modes (dev, K=1, n=53)
+
+| Mode | Hit@1 | Full@1 | MRR |
+|---|---|---|---|
+| Vector | 0.660 | 0.604 | 0.660 |
+| BM25 | 0.698 | 0.660 | 0.698 |
+| Hybrid (RRF) | 0.811 | 0.774 | 0.811 |
+| Hybrid + cross-encoder rerank | 0.887 | 0.830 | 0.887 |
+| Rerank + metadata filter | 0.925 | 0.868 | 0.925 |
+
+Rerank latency: p50 ~23 ms, p95 ~36 ms.
+
+## 4. Held-out generalization (K=1, n=22)
+
+| Mode | Hit@1 | Full@1 |
+|---|---|---|
+| Vector | 0.773 | 0.727 |
+| Hybrid | 0.773 | 0.773 |
+| Rerank | 0.909 | 0.864 |
+| Rerank + filter | 1.000 | 0.955 |
+
+Findings:
+- Reranker gain replicated. Hybrid gain did NOT replicate (tied with vector on Hit@1).
+- Held-out set is easier than dev and small (one question = 4.5 points).
+- The metadata filter only fires when the query names the loan type or an old version. Held-out questions were written knowing the filter rules, so its gain is optimistic.
+
+## 5. Unexplained result
+Metadata filter on hybrid-only search: Hit@1 0.811 -> 0.736 (lost 6 questions, gained 2). Cause not verified. Hypothesis: RRF scores shift unpredictably when candidates are removed.
+
+## 6. Answer step (dev)
+(fill in: llama3.2 v1 baseline, v2 prompt, llama3.1:8b; use src/score_answers.py)
