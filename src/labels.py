@@ -1,0 +1,16 @@
+MUST = {
+1: r"21.{0,12}60", 2: r"25,?000", 3: r"1 year", 4: r"(?=.*\b3 years)(?=.*\b2 years)",
+5: r"700", 6: r"manual", 7: r"(below|under|less than)\s*650", 8: r"\b50\b",
+9: r"first day|day 1|1st day", 10: r"day 1\b|first day", 11: r"\b3\b", 12: r"SMA-?1",
+13: r"field", 14: r"90", 15: r"3\s*(percent|%)", 16: r"regional credit head",
+17: r"\b6\b", 18: r"3 times|three times|3x", 19: r"\b12\b", 20: r"\bno\b|not charged|no foreclosure",
+21: r"4\s*(percent|%)", 22: r"SMA-?2", 23: r"\bno\b|not meet|does not|doesn't|not eligible|ineligible",
+24: r"(?=.*3 working days)(?=.*7 days)", 25: r"(?=.*50\s*(percent|%))(?=.*12)",
+26: r"(?=.*3\s*(percent|%))(?=.*4\s*(percent|%))", 27: r"11.{0,30}18", 28: r"15 lakh",
+30: r"identity.*address|one identity", 31: r"750", 32: r"23.{0,6}65", 33: r"40,?000",
+34: r"80", 35: r"60", 36: r"2\s*(percent|%)", 37: r"\b6\b", 38: r"5 times|five times|5x",
+39: r"15", 40: r"4\s*(percent|%)", 41: r"\b3\b", 42: r"1 January 2026", 43: r"2\s*(percent|%)",
+44: r"2\.5", 45: r"reducing", 46: r"5 crore", 47: r"30", 48: r"(?=.*utility)(?=.*rent)",
+49: r"title", 50: r"\b2\b", 51: r"regional grievance", 52: r"30",
+53: r"(?=.*700)(?=.*750)", 54: r"(?=.*\b12\b)(?=.*\b6\b)",
+}
