@@ -1,0 +1,46 @@
+
+data/eval/answers_dev_v1_llama3.2.jsonl
+Answer correctness (key-fact proxy): 44/53 = 0.830
+Unanswerable: 4/5 abstained properly, 1 soft ('not specified') without flag
+  Q4: What track record does a self-employed borrower need for a personal lo
+     got: 2 years of ITR filing
+  Q7: At what score is an application rejected without any review for a pers
+     got: 650
+  Q19: When can a borrower close the whole loan early for a personal loan?
+     got: After 6 EMIs have been paid
+  Q22: A customer is 65 days overdue. What stage are they in and what actions
+     got: The customer is in the 'unresolved' stage of the grievance process, as the 30-day timeframe for approaching the banking 
+  Q23: A salaried applicant earns 30,000 a month, has 6 months of experience 
+     got: Yes, the applicant meets the policy for a personal loan. They are between 21 and 60 years old, have a minimum monthly in
+  Q26: Which percentage-based charges does the bank levy on late payment and 
+     got: 3 percent for late payment, no charge for early closure
+  Q51: Where can a customer escalate if the branch does not solve the complai
+     got: The banking ombudsman
+  Q53: Compare the minimum credit score for a personal loan and a home loan.
+     got: 750
+  Q54: How many EMIs must be paid before foreclosure for a personal loan vers
+     got: 12
+
+Model: ollama/llama3.2   file: data/eval/questions.jsonl
+Abstained correctly on unanswerable: 4/5
+False abstentions on answerable    : 0/53
+Citation support (gold in cited)   : 39/53
+JSON parse errors                  : 0
+Latency p50=1181ms p95=2205ms
+Saved answers to data/eval/answers_dev_v2_llama3.2.jsonl
+
+data/eval/answers_dev_v2_llama3.2.jsonl
+Answer correctness (key-fact proxy): 47/53 = 0.887
+Unanswerable: 4/5 abstained properly, 0 soft ('not specified') without flag
+  Q7: At what score is an application rejected without any review for a pers
+     got: 650
+  Q22: A customer is 65 days overdue. What stage are they in and what actions
+     got: The customer is in the stage of being 30 days overdue (30 days after the 30-day deadline to escalate to the banking ombu
+  Q23: A salaried applicant earns 30,000 a month, has 6 months of experience 
+     got: They meet the policy for a personal loan. Their monthly income is INR 30,000, which is above the minimum required INR 25
+  Q33: How much monthly salary is needed for a home loan?
+     got: INR 1,25,000
+  Q53: Compare the minimum credit score for a personal loan and a home loan.
+     got: The minimum CIBIL score for approval of a personal loan is 700, while there is no minimum score specified for home loans
+  Q54: How many EMIs must be paid before foreclosure for a personal loan vers
+     got: 6 EMIs for personal loans, 6 EMIs for home loans
