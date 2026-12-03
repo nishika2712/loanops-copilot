@@ -6,3 +6,6 @@
 {"q":"What is the minimum credit score for a home loan?","expect":"answer","pattern":"750","source":"home_loan_eligibility.md"}
 {"q":"Does the bank offer gold loans?","expect":"abstain"}
 {"q":"What is the minimum credit score?","expect":"answer","pattern":"(?=.*700)(?=.*750)","source":"eligibility.md"}
+{"q":"What is the youngest age at which someone can get a home loan?","expect":"answer","pattern":"23","source":"home_loan_eligibility.md"}
+{"q":"Can I change my EMI date?","expect":"abstain"}
+{"q":"If someone's credit score is 720, what happens to their home loan application?","expect":"answer","pattern":"manual review","forbid":"eligible","source":"home_loan_eligibility.md"}

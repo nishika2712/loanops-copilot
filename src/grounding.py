@@ -51,6 +51,8 @@ def unit_claims(s):
     t = _norm(s)
     out = set(re.findall(rf"({NUM})\s*({UNITS})\b", t))
     out |= {(n, "day") for n in re.findall(r"\bday\s+(\d+)\b", t)}
+    for a, b, u in re.findall(rf"({NUM})\s*(?:and|to|-)\s*({NUM})\s*({UNITS})\b", t):
+        out |= {(a, u), (b, u)}
     return out
 
 

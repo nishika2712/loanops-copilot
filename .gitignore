@@ -3,3 +3,7 @@ __pycache__/
 .env
 data/raw/
 data/logs/
+.DS_Store
+**/.DS_Store
+data/logs/
+src/data/logs/

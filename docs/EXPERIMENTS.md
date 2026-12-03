@@ -82,3 +82,13 @@ Findings:
 - Q40 ("No" instead of 4 percent) shipped wrong: answers without numbers cannot be checked by numeric grounding.
 - 8B follows "answer for both loan types" unprompted; 3B did not even with an explicit rule (prompt v3 rejected).
 - Proxy scorer caveat: regex key-fact checks; one question = 1.9 points; single run at temperature 0.
+
+## 8. Held-out answer eval (llama3.1:8b, prompt v2, guards), run once BEFORE the fixes below
+Auto proxy: 18 correct, 3 flagged, 1 false abstention, unanswerable 3/4. After reading the 3 flagged answers: Q107 and Q110 correct (proxy missed wording), Q104 correct core with an unsupported added claim.
+Totals: 20 correct, 1 correct-with-embellishment (Q104), 1 false abstention (Q101), 1 unanswerable answered (Q126).
+Dev (proxy 49/53 = 0.925) and held-out (manual, 20/22) are not directly comparable but are consistent.
+
+Bugs found on held-out, fixed afterwards (held-out NOT re-run for reporting; covered by unit test + regression set):
+- Q101: unit extraction attached "years" only to the last number of "between 23 and 65 years", blocking the correct answer "23 years". Fixed with range expansion.
+- Q126: soft-abstain list missed "does not mention". Broadened.
+- Q104 (unsupported embellishment, no numbers to check): open issue, kept in regression as a known failure.

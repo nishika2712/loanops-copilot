@@ -1,0 +1,30 @@
+101 FAIL abstained (ungrounded) | What is the youngest age at which someone can get a home loa -> ABSTAIN
+102 PASS | How many years of ITR returns must a business owner show for -> 3 years of ITR filing
+103 PASS | What is the minimum work history for a salaried person apply -> 2 years of total work experience
+104 CHECK (proxy says wrong) | If someone's credit score is 720, what happens to their home -> The application will go to manual review, and the applicant will be eligible for a home loan with a floating i
+105 PASS | A customer's score is 640 and they want a personal loan. Wha -> The bank rejects the customer's loan application automatically because their CIBIL score is below 650.
+106 PASS | How soon after a missed payment does the bank send a text me -> A reminder SMS is sent on day 1 after a missed EMI due date.
+107 CHECK (proxy says wrong) | At what stage is an overdue account handed to the field team -> An overdue account is handed to the field team when it is classified as SMA-2, which is after 60 days.
+108 PASS | What was the late fee under Version 1.0 of the collections p -> 2 percent per month
+109 PASS | Since when does the revised collections policy apply? -> 1 January 2026
+110 CHECK (proxy says wrong) | When can a home loan borrower start making part prepayments? -> After the first EMI, with a minimum part payment of 5 times the EMI.
+111 PASS | How long does the bank take to issue a foreclosure statement -> The bank takes 5 working days to issue a foreclosure statement for a home loan.
+112 PASS | What is the longest period I can take a personal loan for? -> 5 years
+113 PASS | What is the smallest personal loan the bank gives? -> The smallest personal loan the bank gives is INR 50,000.
+114 PASS | What extra spread is charged on a home loan if the applicant -> 3.25 percent
+115 PASS | Which ID documents does the bank accept? -> Aadhaar, passport, voter ID, and driving licence.
+116 PASS | Is a PAN card required to apply? -> Yes, a PAN card is mandatory for every loan application.
+117 PASS | Within how many working days does the branch manager resolve -> 7 working days
+118 PASS | How long does the regional grievance officer take to respond -> 15 working days
+119 PASS | What is the lowest amount a person can borrow to buy a house -> The lowest amount a person can borrow to buy a house is INR 10 lakh.
+120 PASS | How is the personal loan interest rate decided? -> The personal loan interest rate is decided based on the CIBIL score of the applicant, and it is fixed between 
+121 PASS | What are the age limits for personal loans and home loans? -> For personal loans, the age limits are 21-60 years. For home loans, the age limits are 23-65 years.
+122 PASS | What are the maximum tenures for personal and home loans? -> 5 years for personal loans, 30 years for home loans
+123 PASS abstain | Does the bank charge a processing fee for personal loans? -> ABSTAIN
+124 PASS abstain | Can I get a loan against my property? -> ABSTAIN
+125 PASS abstain | Is there a moratorium before the first EMI? -> ABSTAIN
+126 FAIL answered an unanswerable question | Can I change my EMI date? -> No, the policy does not mention changing the EMI date, but it does mention that an account becomes delinquent 
+
+[ollama/llama3.1:8b] held-out, run once
+correct 18, wrong/check 3, false abstentions 1, unanswerable abstained 3/4, citation support 20/21
+saved data/eval/answers_heldout_llama3.1-8b.jsonl
