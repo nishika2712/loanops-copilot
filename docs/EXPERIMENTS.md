@@ -69,3 +69,16 @@ Findings:
 - Numeric grounding catches numbers absent from the source. It cannot catch wrong-but-present values (Q19, Q54: "6 EMIs" from the part-prepayment rule) or wrong-document answers (Q22) or reasoning errors (Q23). These are the 6 shipped wrong answers.
 - Single-chunk grounding blocked correct multi-fact answers (Q22/Q25/Q26) until recovery was allowed to span chunks.
 - Scope guard abstains on unsupported products before the LLM (no tokens, no latency).
+
+## 7. Model comparison (dev, prompt v2, guards on)
+
+| Model | Correct (proxy) | Wrong shipped | Wrong blocked | Latency p50/p95 | Regression |
+|---|---|---|---|---|---|
+| llama3.2 (3B) | 45/53 | 6 | 2 | 1.2s / 2.0s | 7/8 |
+| llama3.1 (8B) | 49/53 | 3 | 1 | 2.9s / 4.5s | 8/8 |
+
+Findings:
+- Re-reading raw outputs: 4 of the 5 "correct answers blocked" under the 3B model contained an INVENTED derived amount (e.g. "INR 9,000 (3 times the EMI)", "INR 5 lakh") and the numeric guard was right to block them. New hallucination class: invented derived amounts.
+- Q40 ("No" instead of 4 percent) shipped wrong: answers without numbers cannot be checked by numeric grounding.
+- 8B follows "answer for both loan types" unprompted; 3B did not even with an explicit rule (prompt v3 rejected).
+- Proxy scorer caveat: regex key-fact checks; one question = 1.9 points; single run at temperature 0.
