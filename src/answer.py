@@ -6,7 +6,7 @@ from .grounding import scope_guard, validate
 
 BASE_DIR = Path(__file__).resolve().parent
 PROVIDER = os.getenv("PROVIDER", "ollama")
-MODEL = os.getenv("MODEL", "llama3.2" if PROVIDER == "ollama" else "claude-sonnet-5-5")
+MODEL = os.getenv("MODEL", "llama3.1:8b" if PROVIDER == "ollama" else "claude-sonnet-5-5")
 PROMPT_FILE = BASE_DIR / os.getenv("PROMPT", "prompt_v2.txt")
 SYSTEM = PROMPT_FILE.read_text(encoding="utf-8")
 SOFT = re.compile(r"not specified|not mentioned|not provided|cannot find|can't find|no information|not stated|no mention|not covered|not addressed|(does not|doesn't|do not|did not) (mention|specify|state|cover|address)", re.I)
