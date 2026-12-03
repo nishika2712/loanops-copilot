@@ -1,12 +1,12 @@
 import os, json, re, time
-from retrieval import Retriever
+from src.retrieval import Retriever
 
 K = int(os.getenv("K", "3"))
 MODE = os.getenv("MODE", "vector")
 FILTER = os.getenv("FILTER", "0")
 norm = lambda s: re.sub(r"\s+", " ", s).lower()
 questions = [json.loads(l) for l in open(os.getenv("EVAL_FILE", "data/eval/questions.jsonl"))]
-r = Retriever()
+r = Retriever(filter_enabled=(FILTER == "1"))
 r.search("warmup", MODE, 1)   # load models before timing
 
 any_hit, full_hit, rrs, fails, lat = [], [], [], [], []
@@ -32,3 +32,4 @@ print(f"[{MODE} filter={FILTER}] K={K} n={n}  Hit@{K}={sum(any_hit)/n:.3f}  Full
 if os.getenv("FAILS"):
     for fid, qq, missing in fails:
         print(f"  Q{fid}: {qq}\n     missing: {missing}")
+r.pool.close()

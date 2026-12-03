@@ -3,7 +3,11 @@ import psycopg
 from pgvector.psycopg import register_vector
 from sentence_transformers import SentenceTransformer, CrossEncoder
 from rank_bm25 import BM25Okapi
-from metadata import query_allowed_sources
+from .metadata import query_allowed_sources
+from psycopg_pool import ConnectionPool
+import threading
+
+_model_lock = threading.Lock()
 
 DB_URL = os.getenv("DB_URL", "postgresql://postgres:dev@localhost:5432/postgres")
 _emb = SentenceTransformer("all-MiniLM-L6-v2")
@@ -12,25 +16,54 @@ _ce = None
 def tok(s):
     return re.findall(r"\w+", s.lower())
 
+def configure_connection(conn):
+    register_vector(conn)
+
 class Retriever:
-    def __init__(self):
-        self.conn = psycopg.connect(DB_URL)
-        register_vector(self.conn)
-        self.rows = self.conn.execute(
-            "SELECT id, source, content FROM policy_chunks ORDER BY id").fetchall()
+    def __init__(self, filter_enabled=True):
+        self.filter_enabled = filter_enabled
+
+        self.pool = ConnectionPool(
+            conninfo=DB_URL,
+            min_size=1,
+            max_size=5,
+            configure=configure_connection,
+            open=True
+        )
+
+        try:
+            self.pool.wait()
+        except Exception:
+            self.pool.close()
+            raise
+
+        with self.pool.connection() as conn:
+            self.rows = conn.execute(
+                "SELECT id, source, content FROM policy_chunks ORDER BY id"
+            ).fetchall()
+
         self.by_id = {r[0]: r for r in self.rows}
         self.sources = sorted({r[1] for r in self.rows})
         self.bm25 = BM25Okapi([tok(r[2]) for r in self.rows])
 
     def vector(self, q, n, allowed=None):
-        e = _emb.encode(q)
-        if allowed is None:
-            return self.conn.execute(
-                "SELECT id, source, content FROM policy_chunks ORDER BY embedding <=> %s LIMIT %s",
-                (e, n)).fetchall()
-        return self.conn.execute(
-            "SELECT id, source, content FROM policy_chunks WHERE source = ANY(%s) "
-            "ORDER BY embedding <=> %s LIMIT %s", (allowed, e, n)).fetchall()
+        with _model_lock:
+            e = _emb.encode(q)
+
+        with self.pool.connection() as conn:
+            if allowed is None:
+                return conn.execute(
+                    "SELECT id, source, content FROM policy_chunks "
+                    "ORDER BY embedding <=> %s LIMIT %s",
+                    (e, n)
+                ).fetchall()
+
+            return conn.execute(
+                "SELECT id, source, content FROM policy_chunks "
+                "WHERE source = ANY(%s) "
+                "ORDER BY embedding <=> %s LIMIT %s",
+                (allowed, e, n)
+            ).fetchall()
 
     def keyword(self, q, n, allowed=None):
         scores = self.bm25.get_scores(tok(q))
@@ -48,17 +81,35 @@ class Retriever:
 
     def rerank(self, q, n, allowed=None, pool=10):
         global _ce
-        if _ce is None:
-            _ce = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+
         cands = self.hybrid(q, pool, allowed)
-        scores = _ce.predict([(q, c[2]) for c in cands])
-        order = sorted(range(len(cands)), key=lambda i: -scores[i])[:n]
+
+        with _model_lock:
+            if _ce is None:
+                _ce = CrossEncoder(
+                    "cross-encoder/ms-marco-MiniLM-L-6-v2"
+                )
+
+            scores = _ce.predict([(q, c[2]) for c in cands])
+
+        order = sorted(
+            range(len(cands)),
+            key=lambda i: -scores[i]
+        )[:n]
+
         return [cands[i] for i in order]
 
     def search(self, q, mode, n):
         allowed = None
-        if os.getenv("FILTER") == "1":
+
+        if self.filter_enabled:
             allowed = query_allowed_sources(q, self.sources)
-        fn = {"vector": self.vector, "bm25": self.keyword,
-              "hybrid": self.hybrid, "rerank": self.rerank}[mode]
+
+        fn = {
+            "vector": self.vector,
+            "bm25": self.keyword,
+            "hybrid": self.hybrid,
+            "rerank": self.rerank
+        }[mode]
+
         return fn(q, n, allowed)

@@ -54,3 +54,18 @@ Metadata filter on hybrid-only search: Hit@1 0.811 -> 0.736 (lost 6 questions, g
 
 ## 6. Answer step (dev)
 (fill in: llama3.2 v1 baseline, v2 prompt, llama3.1:8b; use src/score_answers.py)
+
+## 6. Answer step (dev, llama3.2, rerank + filter, top 3 chunks)
+
+| Config | Correct (proxy) | Wrong answer shipped | Wrong answer blocked | Correct answer blocked | Unanswerable abstained |
+|---|---|---|---|---|---|
+| Prompt v2, no guards | ~42/53 (manual estimate) | - | - | - | 4/5 |
+| + scope guard + numeric grounding (single chunk) | 43/53 | - | - | 5 false abstentions | 5/5 |
+| + multi-chunk grounding | 45/53 | 6 | 2 | 0 | 5/5 |
+| Prompt v3 (answer both loan types when unspecified) | 44/53 | 6 | 1 | 2 | 5/5 |
+
+Findings:
+- Prompt v3 REJECTED: 3B model ignored the rule ("minimum credit score" still answers 750 only); net change within noise (one question = 1.9 points).
+- Numeric grounding catches numbers absent from the source. It cannot catch wrong-but-present values (Q19, Q54: "6 EMIs" from the part-prepayment rule) or wrong-document answers (Q22) or reasoning errors (Q23). These are the 6 shipped wrong answers.
+- Single-chunk grounding blocked correct multi-fact answers (Q22/Q25/Q26) until recovery was allowed to span chunks.
+- Scope guard abstains on unsupported products before the LLM (no tokens, no latency).

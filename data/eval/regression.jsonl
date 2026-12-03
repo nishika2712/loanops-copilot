@@ -1,0 +1,8 @@
+{"q":"What is the maximum home loan tenure?","expect":"answer","pattern":"30 years","source":"loan_limits.md"}
+{"q":"What is the maximum personal loan tenure?","expect":"answer","pattern":"\\b5 years","source":"loan_limits.md"}
+{"q":"What is the maximum tenure for an underwater property loan?","expect":"abstain"}
+{"q":"What is the maximum home loan amount?","expect":"answer","pattern":"5 crore","source":"loan_limits.md"}
+{"q":"What is the maximum amount for an underwater property loan?","expect":"abstain"}
+{"q":"What is the minimum credit score for a home loan?","expect":"answer","pattern":"750","source":"home_loan_eligibility.md"}
+{"q":"Does the bank offer gold loans?","expect":"abstain"}
+{"q":"What is the minimum credit score?","expect":"answer","pattern":"(?=.*700)(?=.*750)","source":"eligibility.md"}

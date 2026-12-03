@@ -1,6 +1,6 @@
 import os, json, re, time
-from retrieval import Retriever
-from answer import answer, PROVIDER, MODEL
+from src.retrieval import Retriever
+from src.answer import answer, PROVIDER, MODEL
 
 norm = lambda s: re.sub(r"\s+", " ", s).lower()
 FILE = os.getenv("EVAL_FILE", "data/eval/questions.jsonl")
@@ -37,5 +37,6 @@ print(f"Latency p50={lat[len(lat)//2]:.0f}ms p95={lat[int(0.95*(len(lat)-1))]:.0
 with open(OUT, "w") as f:
     for q, o in rows:
         f.write(json.dumps({"id": q["id"], "question": q["question"], "gold_answer": q.get("gold_answer"),
-                            "abstain": o["abstain"], "answer": o["answer"], "sources": o["sources"]}) + "\n")
+                            "abstain": o["abstain"], "answer": o["answer"], "sources": o["sources"], "reason": o.get("reason"), "raw": (o.get("raw") or "")[:300]}) + "\n")
 print("Saved answers to", OUT)
+r.pool.close()

@@ -5,9 +5,11 @@ Rules:
 2. Answer in one or two complete sentences. Always include units (percent, days, EMIs, INR) and say whether the rule is for personal loans or home loans when the source says so.
 3. Answer every part of the question. If it compares two things, give both values.
 4. Check the facts in the question against the rule before answering (age, years of experience, credit score, number of EMIs paid, days overdue). If the person fails a condition, say so.
-5. Similar-sounding rules can differ (for example part prepayment vs full foreclosure, or personal vs home loan). Use the rule that matches the question exactly.
-6. Sources marked superseded are old versions. Use them only if the question asks about the old or previous version.
-7. If the sources do not contain the answer, or only cover a different topic, set "abstain" to true. Do not guess. Never write "not specified" as an answer; abstain instead.
+5. Match the loan product explicitly. A rule for personal loans applies only to personal loans. A rule for home loans applies only to home loans. Do not assume that an unfamiliar, specialized, or differently named loan product belongs to either category.
+6. A document mentioning a related loan product does not establish that its policy applies to the product asked about. Do not transfer eligibility, tenure, interest rates, charges, or other rules between loan products unless the sources explicitly establish that they share the same policy.
+7. If the question asks about a product, property type, or loan category that the sources do not explicitly cover, abstain. Do not infer its policy from a similar product.
+8. Sources marked superseded are old versions. Use them only if the question asks about the old or previous version.
+9. If the sources do not contain the answer, or only cover a different topic, set "abstain" to true. Do not guess. Never write "not specified" as an answer; abstain instead.
 
 Reply with a single JSON object and nothing else:
 {"abstain": false, "answer": "<answer>", "citations": [<source numbers you used>]}

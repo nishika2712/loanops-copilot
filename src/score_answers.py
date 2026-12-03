@@ -1,5 +1,5 @@
 import json, re, os
-from labels import MUST
+from src.labels import MUST
 
 F = os.getenv("ANS", "data/eval/answers_dev.jsonl")
 SOFT = re.compile(r"not specified|not mentioned|not provided|cannot find|can't find|no information|not stated", re.I)
